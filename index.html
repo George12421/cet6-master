@@ -720,7 +720,9 @@ body {
 }
 .real-question-meta strong { color: var(--text); font-weight: 600; }
 .real-question-meta a { color: var(--primary); text-decoration: none; }
-.real-question-meta a:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .real-question-meta a:hover { text-decoration: underline; }
+}
 .real-source-disclaimer { color: var(--warning); }
 .real-question-remark { width: 100%; line-height: 1.55; overflow-wrap: anywhere; }
 .topic-actions { flex-wrap: wrap; }
