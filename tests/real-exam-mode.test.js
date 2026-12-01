@@ -102,11 +102,11 @@ test('keeps landscape tablet question actions visible without clipping', () => {
   const landscapeEnd = html.indexOf('</style>', landscapeStart);
   assert.ok(landscapeStart >= 0 && landscapeEnd > landscapeStart);
   const landscapeCss = html.slice(landscapeStart, landscapeEnd);
-  assert.match(landscapeCss, /grid-template-rows:\\s*minmax\\(390px, auto\\)\\s+minmax\\(180px, auto\\)/);
-  assert.match(landscapeCss, /height:\\s*auto/);
-  assert.match(landscapeCss, /#topicCard[\\s\\S]*overflow:\\s*visible/);
-  assert.match(landscapeCss, /height:\\s*clamp\\(112px, 16dvh, 160px\\)/);
-  assert.match(landscapeCss, /#topicCard \\.topic-actions[\\s\\S]*flex-wrap:\\s*wrap/);
+  assert.match(landscapeCss, /grid-template-rows:\s*minmax\(390px, auto\)\s+minmax\(180px, auto\)/);
+  assert.match(landscapeCss, /height:\s*auto/);
+  assert.match(landscapeCss, /#topicCard[\s\S]*overflow:\s*visible/);
+  assert.match(landscapeCss, /height:\s*clamp\(112px, 16dvh, 160px\)/);
+  assert.match(landscapeCss, /#topicCard \.topic-actions[\s\S]*flex-wrap:\s*wrap/);
   assert.match(html, /id="btnLoadRealQuestion"/);
   assert.match(html, /id="btnConfirmTopic"/);
 });
