@@ -2007,7 +2007,7 @@ function rememberAITopic(topic) {
 }
 
 function normalizeAITopicText(value) {
-  return String(value || '').toLowerCase().replace(/[\\s，。！？、；：,.!?;:'"“”‘’（）()【】\\[\\]{}<>《》\\-—_…·]/g, '');
+  return String(value || '').toLowerCase().replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()【】\[\]{}<>《》\-—_…·]/g, '');
 }
 
 function getAITopicSimilarity(left, right) {
@@ -2033,6 +2033,22 @@ function isSimilarToRecentAITopic(candidate, history) {
     const previous = typeof item === 'string' ? item : item && item.chinese;
     return previous && getAITopicSimilarity(candidate, previous) >= 0.82;
   });
+}
+
+async function getRecentAIExclusionHistory() {
+  const localHistory = getRecentAITopicHistory();
+  const records = await dbGetAll('practiceRecords');
+  const savedHistory = records
+    .filter(item => item && item.chinese && item.sourceType !== 'real' && item.sourceType !== 'offline')
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+    .map(item => ({ chinese: item.chinese, topic: item.topic || '六级翻译', createdAt: item.createdAt || 0 }));
+  const seen = new Set();
+  return localHistory.concat(savedHistory).filter(item => {
+    const key = normalizeAITopicText(item.chinese);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, AI_TOPIC_PROMPT_LIMIT);
 }
 
 function formatAITopicExclusions(history) {
@@ -2067,7 +2083,7 @@ async function fetchTopic() {
   $topicStatus.textContent = 'AI 正在生成中文题目...';
   $topicStatus.style.color = 'var(--text-secondary)';
   try {
-    const recentAITopics = getRecentAITopicHistory().slice(0, AI_TOPIC_PROMPT_LIMIT);
+    const recentAITopics = await getRecentAIExclusionHistory();
     let topic = null;
     let generatedChinese = '';
     for (let attempt = 0; attempt < 2; attempt++) {
