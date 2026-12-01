@@ -96,3 +96,17 @@ test('avoids recently generated AI questions using local history and similarity 
   assert.ok(exclusions.some(item => item.chinese === previous));
   assert.ok(exclusions.some(item => item.chinese.includes('公共图书馆')));
 });
+
+test('keeps landscape tablet question actions visible without clipping', () => {
+  const landscapeStart = html.indexOf('@media (orientation: landscape) and (min-width: 900px)');
+  const landscapeEnd = html.indexOf('</style>', landscapeStart);
+  assert.ok(landscapeStart >= 0 && landscapeEnd > landscapeStart);
+  const landscapeCss = html.slice(landscapeStart, landscapeEnd);
+  assert.match(landscapeCss, /grid-template-rows:\s*minmax\(390px, auto\)\s+minmax\(180px, auto\)/);
+  assert.match(landscapeCss, /height:\s*auto/);
+  assert.match(landscapeCss, /#topicCard[\s\S]*overflow:\s*visible/);
+  assert.match(landscapeCss, /height:\s*clamp\(112px, 16dvh, 160px\)/);
+  assert.match(landscapeCss, /#topicCard \.topic-actions[\s\S]*flex-wrap:\s*wrap/);
+  assert.match(html, /id="btnLoadRealQuestion"/);
+  assert.match(html, /id="btnConfirmTopic"/);
+});
