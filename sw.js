@@ -1,9 +1,10 @@
 /* CET-6 Master service worker: cache the app shell and bundled offline questions. */
-const CACHE_NAME = 'cet6-master-shell-v1';
+const CACHE_NAME = 'cet6-master-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './data/cet6-real-questions.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
