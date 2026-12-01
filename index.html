@@ -2615,7 +2615,7 @@ async function renderLearningDashboard() {
   const historyEl = document.getElementById('practiceHistory');
   historyEl.innerHTML = records.length ? records.slice(0, 8).map(item => `
     <div class="learning-list-item"><strong>${esc((item.chinese || '').slice(0, 72))}${(item.chinese || '').length > 72 ? '…' : ''}</strong>
-    <div class="muted">${esc(item.topic || '六级翻译')} · ${formatLocalDate(item.createdAt)} · 得分 ${Number(item.score) || 0}</div></div>`).join('') : '<div class="learning-empty">完成第一次批改后，这里会显示练习记录。</div>';
+    <div class="muted">${item.sourceType === 'real' ? '历年真题 · ' + esc(item.examLabel || item.examDate || '') + ' · ' + esc(item.paperLabel || '') : esc(item.topic || '六级翻译')} · ${formatLocalDate(item.createdAt)} · 得分 ${Number(item.score) || 0}</div></div>`).join('') : '<div class="learning-empty">完成第一次批改后，这里会显示练习记录。</div>';
 
   const wrongEl = document.getElementById('wrongQuestionList');
   wrongEl.innerHTML = activeWrong.length ? activeWrong.slice(0, 10).map(item => `
