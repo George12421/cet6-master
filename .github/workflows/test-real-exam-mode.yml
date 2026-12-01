@@ -1,0 +1,29 @@
+name: Test real CET-6 exam practice mode
+
+on:
+  push:
+    branches:
+      - feature/cet6-real-exam-mode
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Node.js tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run project tests
+        run: node --test tests/*.test.js
