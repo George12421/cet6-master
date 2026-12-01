@@ -831,7 +831,7 @@ body {
   .practice-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: minmax(390px, auto) minmax(180px, auto);
 
     grid-template-areas:
       "topic translation"
@@ -839,9 +839,9 @@ body {
 
     gap: 12px;
 
-    height: calc(100vh - 170px);
-    height: calc(100dvh - 170px);
-    min-height: 460px;
+    /* Let the page scroll on short tablet viewports instead of clipping controls. */
+    height: auto;
+    min-height: 0;
   }
 
   .practice-layout > .card {
@@ -856,7 +856,7 @@ body {
     grid-area: topic;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
   }
 
   #topicCard .topic-header {
@@ -865,6 +865,7 @@ body {
 
   #topicCard .topic-toolbar,
   #topicCard .real-topic-toolbar {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 8px;
     margin-bottom: 8px;
   }
@@ -875,9 +876,10 @@ body {
   }
 
   #topicCard .topic-body {
-    flex: 1;
-    min-height: 80px;
-    height: auto;
+    flex: 0 1 auto;
+    height: clamp(112px, 16dvh, 160px);
+    min-height: 112px;
+    max-height: 180px;
     resize: none;
     padding: 10px 12px;
     line-height: 1.65;
@@ -885,8 +887,9 @@ body {
 
   #topicCard .topic-actions {
     margin-top: 8px;
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
+    flex-wrap: wrap;
   }
 
   #topicCard .topic-actions button {
@@ -995,16 +998,31 @@ body {
   #topicCard .topic-actions {
     display: flex;
     align-items: center;
-    flex-wrap: nowrap;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
+    flex-shrink: 0;
   }
 
   #topicCard .topic-status {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 140px;
+    min-width: 110px;
+    max-width: 220px;
     margin: 0;
     font-size: 12px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  #topicCard .topic-actions button {
+    min-height: 38px;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
   }
 }
 
